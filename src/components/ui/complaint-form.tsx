@@ -28,9 +28,18 @@ const KATEGORI_OPTIONS = [
   "Layanan Umum BKAD",
 ]
 
+const MAX_FILES = 3
 const MAX_FILE_BYTES = 10 * 1024 * 1024
+const MAX_TOTAL_BYTES = 30 * 1024 * 1024
 const ALLOWED_EXT = /\.(pdf|jpe?g|png)$/i
 const MAX_URAIAN = 1000
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "https://sapar.bkad.online").replace(/\/+$/, "")
+
+type SubmittedResult = {
+  payload: ComplaintPayload
+  kodeTiket: string
+  message: string
+}
 
 function formatBytes(bytes: number) {
   if (bytes < 1024) return bytes + " B"
@@ -53,11 +62,15 @@ export function ComplaintSection({ onSubmitPayload }: { onSubmitPayload?: (paylo
   const [dragging, setDragging] = useState(false)
   const [fileError, setFileError] = useState("")
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [submitted, setSubmitted] = useState<ComplaintPayload | null>(null)
+  const [website, setWebsite] = useState("")
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState("")
+  const [submitted, setSubmitted] = useState<SubmittedResult | null>(null)
 
   const addFiles = (incoming: FileList | null) => {
     if (!incoming || incoming.length === 0) return
     const next: File[] = [...files]
+    let totalBytes = next.reduce((sum, f) => sum + f.size, 0)
     const rejected: string[] = []
     for (const file of Array.from(incoming)) {
       if (!ALLOWED_EXT.test(file.name)) {
@@ -69,7 +82,17 @@ export function ComplaintSection({ onSubmitPayload }: { onSubmitPayload?: (paylo
         continue
       }
       const dup = next.some((f) => f.name === file.name && f.size === file.size)
-      if (!dup) next.push(file)
+      if (dup) continue
+      if (next.length >= MAX_FILES) {
+        rejected.push(file.name + " (maksimal " + MAX_FILES + " berkas)")
+        continue
+      }
+      if (totalBytes + file.size > MAX_TOTAL_BYTES) {
+        rejected.push(file.name + " (total ukuran melebihi 30 MB)")
+        continue
+      }
+      next.push(file)
+      totalBytes += file.size
     }
     setFiles(next)
     setFileError(rejected.length > 0 ? "Sebagian berkas ditolak: " + rejected.join(", ") : "")
@@ -91,7 +114,7 @@ export function ComplaintSection({ onSubmitPayload }: { onSubmitPayload?: (paylo
     setFileError("")
   }
 
-  const resetForm = () => {
+  const clearFields = () => {
     setAnonymous(false)
     setNamaLengkap("")
     setNoHp("")
@@ -102,14 +125,23 @@ export function ComplaintSection({ onSubmitPayload }: { onSubmitPayload?: (paylo
     setUraian("")
     setFiles([])
     setAgreed(false)
+    setWebsite("")
     setFileError("")
     setErrors({})
+  }
+
+  const resetForm = () => {
+    clearFields()
+    setSubmitError("")
     setSubmitted(null)
   }
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
+    if (submitting) return
+
     const nextErrors: Record<string, string> = {}
+    setSubmitError("")
 
     if (!anonymous) {
       if (!namaLengkap.trim()) nextErrors.namaLengkap = "Nama lengkap wajib diisi kecuali disampaikan secara anonim."
@@ -137,8 +169,83 @@ export function ComplaintSection({ onSubmitPayload }: { onSubmitPayload?: (paylo
       files,
       agreed,
     }
-    onSubmitPayload?.(payload)
-    setSubmitted(payload)
+
+    const formData = new FormData()
+    formData.append("anonymous", payload.anonymous ? "1" : "0")
+    if (!payload.anonymous) {
+      formData.append("nama_lengkap", payload.namaLengkap)
+      formData.append("no_hp", payload.noHp)
+      if (payload.email) formData.append("email", payload.email)
+    }
+    formData.append("jenis", payload.jenis)
+    formData.append("kategori", payload.kategori)
+    formData.append("judul", payload.judul)
+    formData.append("uraian", payload.uraian)
+    formData.append("agreed", payload.agreed ? "1" : "0")
+    if (website) formData.append("website", website)
+    for (const file of payload.files) {
+      formData.append("files[]", file)
+    }
+
+    setSubmitting(true)
+    setSubmitted(null)
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/pengaduan`, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      })
+
+      if (response.status === 413) {
+        setSubmitError("Ukuran total berkas lampiran melebihi batas server (maksimal 30 MB).")
+        return
+      }
+
+      if (response.status === 429) {
+        setSubmitError("Terlalu banyak pengiriman dalam waktu singkat. Silakan tunggu beberapa menit lalu coba lagi.")
+        return
+      }
+
+      const data = await response.json().catch(() => null)
+
+      if (!response.ok) {
+        if (response.status === 422 && data?.errors && typeof data.errors === "object") {
+          const serverErrors: Record<string, string> = {}
+          const errMap: Record<string, string> = {
+            nama_lengkap: "namaLengkap",
+            no_hp: "noHp",
+            email: "email",
+            kategori: "kategori",
+            judul: "judul",
+            uraian: "uraian",
+            agreed: "agreed",
+          }
+          for (const [key, messages] of Object.entries(data.errors as Record<string, string[]>)) {
+            const firstMsg = Array.isArray(messages) ? messages[0] : String(messages)
+            if (key === "files" || key.startsWith("files.")) {
+              setFileError(firstMsg)
+            } else if (errMap[key]) {
+              serverErrors[errMap[key]] = firstMsg
+            }
+          }
+          setErrors(serverErrors)
+        }
+        setSubmitError(data?.message || "Gagal mengirim laporan. Periksa kembali data Anda dan coba lagi.")
+        return
+      }
+
+      const kodeTiket: string = data?.data?.kode_tiket || "-"
+      const message: string = data?.message || "Laporan Anda berhasil dikirim dan tercatat di sistem BKAD Kabupaten Bandung."
+
+      onSubmitPayload?.(payload)
+      clearFields()
+      setSubmitted({ payload, kodeTiket, message })
+    } catch {
+      setSubmitError("Tidak dapat terhubung ke server pengaduan BKAD. Periksa koneksi internet Anda lalu coba lagi.")
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -158,6 +265,18 @@ export function ComplaintSection({ onSubmitPayload }: { onSubmitPayload?: (paylo
       </div>
 
       <form className="hj-fb-card" onSubmit={handleSubmit} noValidate data-rv="" style={{ "--rd": "220ms" } as CSSProperties}>
+        {/* Honeypot anti-spam */}
+        <input
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
+        />
+
         {/* A. Identitas Pelapor */}
         <div className="hj-fb-group">
           <div className="hj-fb-head">
@@ -381,7 +500,7 @@ export function ComplaintSection({ onSubmitPayload }: { onSubmitPayload?: (paylo
               </span>
               <div>
                 <strong>Unggah Dokumen / Bukti Pendukung</strong>
-                <span>Format: PDF, JPG, JPEG, PNG (maks. 10 MB per file)</span>
+                <span>Format: PDF, JPG, JPEG, PNG (maks. 3 file, 10 MB per file, total 30 MB)</span>
               </div>
             </div>
             <input
@@ -424,32 +543,42 @@ export function ComplaintSection({ onSubmitPayload }: { onSubmitPayload?: (paylo
           </label>
           {errors.agreed && <span className="hj-fb-err">{errors.agreed}</span>}
 
+          {submitError && (
+            <p className="hj-fb-err" role="alert">
+              {submitError}
+            </p>
+          )}
+
           <div className="hj-fb-actions">
-            <button type="button" className="hj-fb-reset" onClick={resetForm}>
+            <button type="button" className="hj-fb-reset" onClick={resetForm} disabled={submitting}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
                 <path d="M3 3v5h5" />
               </svg>
               Bersihkan Formulir
             </button>
-            <button type="submit" className="hj-fb-submit">
+            <button type="submit" className="hj-fb-submit" disabled={submitting} style={submitting ? { opacity: 0.72, cursor: "wait" } : undefined}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m22 2-7 20-4-9-9-4 20-7Z" />
                 <path d="M22 2 11 13" />
               </svg>
-              Kirim Saran / Pengaduan
+              {submitting ? "Mengirim Laporan..." : "Kirim Saran / Pengaduan"}
             </button>
           </div>
 
           {submitted && (
             <div className="hj-fb-done" role="status" aria-live="polite">
               <div>
-                <strong>Formulir siap dikirim (Mode Frontend)</strong>
+                <strong>
+                  Laporan berhasil dikirim — Nomor Tiket: <code>#{submitted.kodeTiket}</code>
+                </strong>
                 <p>
-                  {submitted.jenis} mengenai <b>{submitted.kategori}</b> berjudul &ldquo;{submitted.judul}&rdquo; atas nama{" "}
-                  <b>{submitted.namaLengkap}</b>
-                  {submitted.files.length > 0 ? " dengan " + submitted.files.length + " lampiran" : ""} telah tervalidasi dan siap dihubungkan ke endpoint backend{" "}
-                  <code>sapar.bkad.online</code>.
+                  {submitted.payload.jenis} mengenai <b>{submitted.payload.kategori}</b> berjudul &ldquo;{submitted.payload.judul}&rdquo; atas nama{" "}
+                  <b>{submitted.payload.namaLengkap}</b>
+                  {submitted.payload.files.length > 0 ? " dengan " + submitted.payload.files.length + " lampiran" : ""} telah tercatat di sistem BKAD Kabupaten Bandung.
+                  {!submitted.payload.anonymous && submitted.payload.noHp
+                    ? " Salinan nomor tiket juga dikirimkan ke WhatsApp Anda."
+                    : " Simpan nomor tiket di atas sebagai referensi."}
                 </p>
               </div>
               <button type="button" onClick={resetForm}>
