@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" width="960" height="760" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="480" y1="0" x2="480" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081020" />
+      <stop offset="32%" stop-color="#0d1b36" />
+      <stop offset="68%" stop-color="#132a4f" />
+      <stop offset="100%" stop-color="#091224" />
+    </linearGradient>
+
+    <radialGradient id="cobaltBloom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 450) rotate(90) scale(280 420)">
+      <stop offset="0%" stop-color="#2f6bff" stop-opacity="0.46" />
+      <stop offset="55%" stop-color="#2f6bff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#2f6bff" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="cyanBloom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(310 510) rotate(90) scale(220 340)">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="waveA" x1="0" y1="420" x2="960" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2f6bff" stop-opacity="0" />
+      <stop offset="25%" stop-color="#2f6bff" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.85" />
+      <stop offset="82%" stop-color="#34d399" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="waveB" x1="0" y1="490" x2="960" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.5" />
+      <stop offset="65%" stop-color="#2f6bff" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#2f6bff" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="waveFill" x1="480" y1="360" x2="480" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2f6bff" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#091224" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="glassCard" x1="300" y1="290" x2="660" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+      <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0f1f3d" stop-opacity="0.48" />
+    </linearGradient>
+
+    <linearGradient id="glassEdge" x1="300" y1="290" x2="660" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06" />
+    </linearGradient>
+
+    <linearGradient id="pillarGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.06" />
+    </linearGradient>
+
+    <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#2f6bff" stop-opacity="0.45" />
+    </linearGradient>
+
+    <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.45" />
+    </linearGradient>
+
+    <linearGradient id="barMint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.45" />
+    </linearGradient>
+
+    <linearGradient id="gridFade" x1="480" y1="360" x2="480" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0" />
+      <stop offset="40%" stop-color="#60a5fa" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.02" />
+    </linearGradient>
+
+    <linearGradient id="bottomVignette" x1="480" y1="560" x2="480" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081020" stop-opacity="0" />
+      <stop offset="100%" stop-color="#081020" stop-opacity="0.72" />
+    </linearGradient>
+
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+
+    <filter id="ribbonGlow" x="-15%" y="-30%" width="130%" height="160%">
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+  </defs>
+
+  <!-- 1. Deep navy background & ambient blooms (upper third kept dark for frosted pill) -->
+  <rect width="960" height="760" fill="url(#bgGrad)" />
+  <ellipse cx="520" cy="460" rx="420" ry="260" fill="url(#cobaltBloom)" filter="url(#softBlur)" />
+  <ellipse cx="300" cy="520" rx="340" ry="210" fill="url(#cyanBloom)" filter="url(#softBlur)" />
+
+  <!-- 2. Distant highland mountain silhouettes -->
+  <path d="M0 375 L118 320 L218 352 L348 286 L472 340 L592 292 L724 342 L846 298 L960 348 L960 760 L0 760 Z" fill="#0d1b35" opacity="0.78" />
+  <path d="M0 432 L92 386 L204 418 L314 366 L432 414 L568 370 L688 416 L820 378 L960 424 L960 760 L0 760 Z" fill="#091429" opacity="0.88" />
+
+  <!-- 3. Subtle perspective digital horizon grid -->
+  <g stroke="url(#gridFade)" stroke-width="1">
+    <line x1="480" y1="410" x2="40" y2="760" />
+    <line x1="480" y1="410" x2="180" y2="760" />
+    <line x1="480" y1="410" x2="330" y2="760" />
+    <line x1="480" y1="410" x2="480" y2="760" />
+    <line x1="480" y1="410" x2="630" y2="760" />
+    <line x1="480" y1="410" x2="780" y2="760" />
+    <line x1="480" y1="410" x2="920" y2="760" />
+    <line x1="80" y1="490" x2="880" y2="490" opacity="0.45" />
+    <line x1="40" y1="548" x2="920" y2="548" opacity="0.55" />
+    <line x1="0" y1="620" x2="960" y2="620" opacity="0.65" />
+    <line x1="0" y1="704" x2="960" y2="704" opacity="0.45" />
+  </g>
+
+  <!-- 4. Constellation nodes gently scattered in mid-sky -->
+  <g stroke="#7dd3fc" stroke-opacity="0.24" stroke-width="1">
+    <polyline points="175,260 245,222 318,248 278,302 175,260" fill="none" />
+    <polyline points="665,244 736,214 806,258 724,292 665,244" fill="none" />
+  </g>
+  <g fill="#bae6fd">
+    <circle cx="175" cy="260" r="2.5" opacity="0.65" />
+    <circle cx="245" cy="222" r="3" opacity="0.8" />
+    <circle cx="318" cy="248" r="2.2" opacity="0.55" />
+    <circle cx="278" cy="302" r="2" opacity="0.5" />
+    <circle cx="665" cy="244" r="2.2" opacity="0.6" />
+    <circle cx="736" cy="214" r="3" opacity="0.82" />
+    <circle cx="806" cy="258" r="2.4" opacity="0.62" />
+    <circle cx="724" cy="292" r="2" opacity="0.5" />
+    <circle cx="480" cy="218" r="1.8" opacity="0.45" />
+    <circle cx="562" cy="248" r="1.6" opacity="0.4" />
+    <circle cx="404" cy="238" r="1.6" opacity="0.4" />
+  </g>
+
+  <!-- 5. Luminous flowing data waves across the middle third -->
+  <path d="M-20 470 C180 390, 340 530, 520 420 C680 322, 820 430, 980 360 L980 760 L-20 760 Z" fill="url(#waveFill)" />
+
+  <g filter="url(#ribbonGlow)" opacity="0.72">
+    <path d="M-20 470 C180 390, 340 530, 520 420 C680 322, 820 430, 980 360" stroke="url(#waveA)" stroke-width="10" stroke-linecap="round" />
+    <path d="M-20 515 C195 570, 370 390, 560 462 C720 522, 830 412, 980 436" stroke="url(#waveB)" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+  <path d="M-20 470 C180 390, 340 530, 520 420 C680 322, 820 430, 980 360" stroke="url(#waveA)" stroke-width="3" stroke-linecap="round" />
+  <path d="M-20 515 C195 570, 370 390, 560 462 C720 522, 830 412, 980 436" stroke="url(#waveB)" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M-20 492 C160 452, 330 468, 495 438 C660 408, 825 458, 980 398" stroke="#bae6fd" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round" />
+
+  <!-- 6. Central geometric civic-finance glass architecture & analytics panel -->
+  <!-- Subtle architectural civic glass pillars flanking the central panel -->
+  <g opacity="0.85">
+    <rect x="242" y="348" width="44" height="240" rx="14" fill="url(#pillarGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+    <rect x="674" y="348" width="44" height="240" rx="14" fill="url(#pillarGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+    <rect x="190" y="392" width="36" height="196" rx="12" fill="url(#pillarGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+    <rect x="734" y="392" width="36" height="196" rx="12" fill="url(#pillarGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+  </g>
+
+  <!-- Floating frosted glass analytics card -->
+  <g>
+    <rect x="304" y="302" width="352" height="300" rx="28" fill="url(#glassCard)" stroke="url(#glassEdge)" stroke-width="1.5" />
+    <!-- Top specular highlight strip -->
+    <rect x="328" y="328" width="112" height="12" rx="6" fill="#ffffff" fill-opacity="0.26" />
+    <rect x="328" y="350" width="68" height="8" rx="4" fill="#93c5fd" fill-opacity="0.34" />
+    <!-- Status dot cluster (purely geometric, no text) -->
+    <circle cx="598" cy="336" r="6" fill="#34d399" fill-opacity="0.85" />
+    <circle cx="618" cy="336" r="6" fill="#38bdf8" fill-opacity="0.65" />
+    <circle cx="638" cy="336" r="6" fill="#2f6bff" fill-opacity="0.75" />
+
+    <!-- Subtle inner chart baseline & dividers -->
+    <line x1="328" y1="382" x2="632" y2="382" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" />
+    <line x1="328" y1="538" x2="632" y2="538" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2" />
+
+    <!-- Rising glowing analytics bars -->
+    <rect x="342" y="476" width="34" height="62" rx="10" fill="url(#barBlue)" />
+    <rect x="394" y="444" width="34" height="94" rx="10" fill="url(#barCyan)" />
+    <rect x="446" y="460" width="34" height="78" rx="10" fill="url(#barBlue)" />
+    <rect x="498" y="408" width="34" height="130" rx="10" fill="url(#barMint)" />
+    <rect x="550" y="424" width="34" height="114" rx="10" fill="url(#barCyan)" />
+    <rect x="602" y="394" width="24" height="144" rx="9" fill="url(#barBlue)" />
+
+    <!-- Overlaid trend line & glowing nodes -->
+    <path d="M359 462 L411 430 L463 444 L515 394 L567 410 L614 380" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="359" cy="462" r="4.5" fill="#ffffff" stroke="#2f6bff" stroke-width="2" />
+    <circle cx="411" cy="430" r="4.5" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+    <circle cx="463" cy="444" r="4.5" fill="#ffffff" stroke="#2f6bff" stroke-width="2" />
+    <circle cx="515" cy="394" r="5" fill="#ffffff" stroke="#34d399" stroke-width="2.2" />
+    <circle cx="567" cy="410" r="4.5" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+    <circle cx="614" cy="380" r="5.5" fill="#ffffff" stroke="#2f6bff" stroke-width="2.4" />
+
+    <!-- Bottom pill indicators inside glass panel -->
+    <rect x="328" y="558" width="94" height="18" rx="9" fill="#ffffff" fill-opacity="0.14" />
+    <rect x="434" y="558" width="94" height="18" rx="9" fill="#2f6bff" fill-opacity="0.32" />
+    <rect x="540" y="558" width="92" height="18" rx="9" fill="#38bdf8" fill-opacity="0.22" />
+  </g>
+
+  <!-- 7. Soft bottom vignette -->
+  <rect y="560" width="960" height="200" fill="url(#bottomVignette)" />
+</svg>

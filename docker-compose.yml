@@ -1,0 +1,9 @@
+services:
+  landing-page:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bkad-landing-page
+    ports:
+      - "8082:80"
+    restart: unless-stopped
