@@ -13,6 +13,8 @@ import siapCardImg from "@/assets/siap-card-digital.jpg"
 import simasketCardImg from "@/assets/simasket-card-landscape.jpg"
 import bkadInovasiImg from "@/assets/bkad-inovasi.svg"
 import sidesaCardImg from "@/assets/sidesa-card-village.jpg"
+import bkadOfficialCardImg from "@/assets/bkad-official-card.jpg"
+import skmCardImg from "@/assets/skm-card-digital.jpg"
 import { ComplaintSection } from "@/components/ui/complaint-form"
 
 const SITE = "https://bkad.bandungkab.go.id/"
@@ -128,6 +130,46 @@ const TOURS: Tour[] = [
     group: "Kab. Bandung",
     plan: ["Layanan digital pengelolaan administrasi dan keuangan desa", "Mendukung proses penyaluran dan pelaporan dana desa", "Terintegrasi dalam ekosistem DAPDA Kabupaten Bandung", "Kunjungi sidesa-kabbandung.dapda.id untuk masuk"],
   },
+  {
+    id: "bkad-resmi",
+    image: "himalaya",
+    imageSrc: bkadOfficialCardImg,
+    name: "Website BKAD",
+    price: "Resmi",
+    days: "bkad.bandungkab.go.id",
+    start: "BKAD",
+    url: "https://bkad.bandungkab.go.id/",
+    blurb: "Website resmi Badan Keuangan dan Aset Daerah Kabupaten Bandung untuk informasi publik, transparansi anggaran, dan akses layanan daerah.",
+    season: "24/7",
+    peak: "Resmi",
+    group: "Kab. Bandung",
+    plan: [
+      "Informasi publik resmi BKAD Kabupaten Bandung",
+      "Transparansi APBD, dokumen anggaran, dan regulasi daerah",
+      "Akses layanan PPID, berita kegiatan, dan informasi perangkat daerah",
+      "Kunjungi bkad.bandungkab.go.id untuk masuk",
+    ],
+  },
+  {
+    id: "skm",
+    image: "pokhara",
+    imageSrc: skmCardImg,
+    name: "SKM",
+    price: "Survei",
+    days: "skm.bandungkab.go.id",
+    start: "Publik",
+    url: "https://skm.bandungkab.go.id/",
+    blurb: "Survei Kepuasan Masyarakat Kabupaten Bandung untuk menilai dan meningkatkan kualitas pelayanan publik secara berkala dan transparan.",
+    season: "24/7",
+    peak: "Survei",
+    group: "Kab. Bandung",
+    plan: [
+      "Pengisian Survei Kepuasan Masyarakat (SKM) secara daring",
+      "Evaluasi mutu pelayanan publik perangkat daerah Kabupaten Bandung",
+      "Masukan masyarakat untuk peningkatan kualitas layanan berkelanjutan",
+      "Kunjungi skm.bandungkab.go.id untuk mengisi survei",
+    ],
+  },
 ]
 
 const LINKS: { id: string; label: string; badge?: string }[] = [
@@ -142,7 +184,7 @@ const LINKS: { id: string; label: string; badge?: string }[] = [
 const PHRASES = ["Ideas in Action.", "From Idea to Impact.", "Innovation at Work."]
 
 const STATS = [
-  { value: "6 Portal", label: "Situs & Aplikasi Utama" },
+  { value: "8 Portal", label: "Situs & Aplikasi Utama" },
   { value: "100%", label: "Layanan Berbasis Digital" },
   { value: "24/7", label: "Akses Sistem Daring" },
   { value: "1 Pintu", label: "Portal Terpadu BKAD" },
@@ -1405,7 +1447,7 @@ export default function HimalJourneysTemplate({ height = "100svh", email = MAIL,
             </span>
             <span className="hj-mfy-b">
               <div><span>Pengelola</span>BKAD Kab. Bandung</div>
-              <div><span>Platform</span>6 Portal Terintegrasi</div>
+              <div><span>Platform</span>8 Portal Terintegrasi</div>
               <div><span>Fokus</span>Keuangan &amp; Aset BMD</div>
               <div><span>Akses</span>Daring 24/7</div>
             </span>
