@@ -13,6 +13,7 @@ import siapCardImg from "@/assets/siap-card-digital.jpg"
 import simasketCardImg from "@/assets/simasket-card-landscape.jpg"
 import bkadInovasiImg from "@/assets/bkad-inovasi.svg"
 import sidesaCardImg from "@/assets/sidesa-card-village.jpg"
+import { ComplaintSection } from "@/components/ui/complaint-form"
 
 const SITE = "https://bkad.bandungkab.go.id/"
 const MAIL = "bkad@bandungkab.go.id"
@@ -134,6 +135,7 @@ const LINKS: { id: string; label: string; badge?: string }[] = [
   { id: "about", label: "Tentang BKAD" },
   { id: "tours", label: "Direktori" },
   { id: "experiences", label: "Inovasi BKAD" },
+  { id: "pengaduan", label: "Pengaduan/Saran" },
   { id: "contact", label: "Kontak" },
 ]
 
@@ -171,14 +173,14 @@ const CSS =
   // nav
   ".hj-navwrap{position:sticky;top:0;height:0;z-index:60}" +
   ".hj-nav{position:absolute;left:50%;top:0;transform:translateX(-50%);width:100%;max-width:100%;display:flex;align-items:center;justify-content:space-between;padding:34px 42px;color:#fff;border-radius:0;transition:max-width .7s " + EASE + ",top .7s " + EASE + ",padding .7s " + EASE + ",border-radius .7s " + EASE + ",background-color .5s,color .5s,box-shadow .5s;background:rgba(255,255,255,0)}" +
-  ".hj-nav[data-compact]{top:14px;max-width:min(1080px,calc(100% - 24px));padding:9px 10px 9px 24px;border-radius:999px;color:var(--ink);background:rgba(255,255,255,.74);box-shadow:0 12px 40px -18px rgba(15,20,40,.35),inset 0 0 0 1px rgba(15,20,40,.06);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}" +
+  ".hj-nav[data-compact]{top:14px;max-width:min(1160px,calc(100% - 24px));padding:9px 10px 9px 24px;border-radius:999px;color:var(--ink);background:rgba(255,255,255,.74);box-shadow:0 12px 40px -18px rgba(15,20,40,.35),inset 0 0 0 1px rgba(15,20,40,.06);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}" +
   ".dark .hj-nav[data-compact]{background:rgba(20,25,34,.72);box-shadow:0 12px 40px -18px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.07)}" +
   ".hj-brand{font-size:15px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}" +
   ".hj-brand i{width:18px;height:18px;display:block}" +
   ".hj-links{position:relative;display:flex;align-items:center;gap:2px;font-size:14px;font-weight:500}" +
   ".hj-links-ink{position:absolute;inset:0;display:flex;align-items:center;gap:2px;pointer-events:none;background:#fff;color:var(--ink);border-radius:999px;clip-path:inset(0 100% 0 0 round 999px)}" +
   ".hj-nav[data-compact] .hj-links-ink{background:var(--ink);color:var(--bg)}" +
-  ".hj-link{position:relative;display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;white-space:nowrap}" +
+  ".hj-link{position:relative;display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;white-space:nowrap}" +
   ".hj-badge{font-size:9px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:#0f141c;color:#fff;border-radius:999px;padding:3px 7px;line-height:1}" +
   ".hj-links-ink .hj-badge{background:var(--blue)}" +
   ".hj-login{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px 6px 6px;border-radius:999px;white-space:nowrap;transition:background-color .3s}" +
@@ -209,7 +211,10 @@ const CSS =
   ".hj-measure{position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none}" +
   ".hj-hero-foot{position:absolute;left:0;right:0;bottom:clamp(64px,10.5%,100px);display:flex;flex-direction:column;align-items:center;gap:clamp(28px,4.4vh,44px);text-align:center;padding:0 20px}" +
   ".hj-hero-foot p{margin:0;max-width:640px;font-size:clamp(15px,1.2vw,17px);line-height:1.45;color:rgba(255,255,255,.92);letter-spacing:-.005em}" +
-  ".hj-root .hj-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;height:66px;width:min(340px,calc(100vw - 48px));border-radius:999px;background:#fff;color:#0f141c;font-size:17px;font-weight:500;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transition:transform .5s " + EASE + ",box-shadow .5s}" +
+  ".hj-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;width:100%;max-width:660px}" +
+  ".hj-root .hj-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;height:66px;width:min(280px,calc(100vw - 48px));border-radius:999px;background:#fff;color:#0f141c;font-size:17px;font-weight:500;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transition:transform .5s " + EASE + ",box-shadow .5s}" +
+  ".hj-root .hj-cta-sec{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:66px;width:min(280px,calc(100vw - 48px));padding:0 26px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:17px;font-weight:500;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),0 18px 40px -18px rgba(0,0,0,.45);transition:transform .5s " + EASE + ",background-color .35s,box-shadow .5s}" +
+  ".hj-cta-sec svg{width:17px;height:17px;transition:transform .45s " + EASE + "}" +
   ".hj-cta-t{position:relative;display:block;height:1.2em;overflow:hidden;line-height:1.2}" +
   ".hj-cta-t span{display:block;transition:transform .55s " + EASE + "}" +
   ".hj-cta-dot{position:absolute;right:10px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:999px;background:#0f141c;color:#fff;display:grid;place-items:center;transform:scale(0);transition:transform .55s " + EASE + "}" +
@@ -361,6 +366,72 @@ const CSS =
   ".hj-search-empty{padding:32px 16px;text-align:center;font-size:14px;color:var(--mute)}" +
   ".hj-search-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}" +
   ".hj-search-foot button{font-size:13px;font-weight:500;color:var(--blue)}" +
+  // feedback / pengaduan form
+  ".hj-fb-sec{padding:36px 20px 104px;max-width:1040px;margin:0 auto}" +
+  ".hj-fb-intro{text-align:center}" +
+  ".hj-fb-sub{margin:18px auto 0;max-width:600px;font-size:15px;line-height:1.5;color:var(--mute)}" +
+  ".hj-fb-card{margin:44px auto 0;padding:clamp(22px,3.2vw,38px);border-radius:30px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:30px}" +
+  ".hj-fb-group{display:grid;gap:18px}" +
+  ".hj-fb-head{display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:18px;background:var(--dark);color:#fff}" +
+  ".dark .hj-fb-head{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}" +
+  ".hj-fb-hicon{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}" +
+  ".hj-fb-hicon svg{width:17px;height:17px}" +
+  ".hj-fb-head h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.02em}" +
+  ".hj-fb-anonbar{display:grid;gap:10px;padding:12px 16px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}" +
+  ".hj-fb-anonnote{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}" +
+  ".hj-fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}" +
+  ".hj-fb-span2{grid-column:1 / -1}" +
+  ".hj-fb-field{display:grid;gap:8px;align-content:start}" +
+  ".hj-fb-field>label,.hj-fb-labelrow>label,.hj-fb-rowlabel{font-size:13px;font-weight:600;color:var(--ink)}" +
+  ".hj-fb-req{color:#dc2626}" +
+  ".hj-fb-labelrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}" +
+  ".hj-fb-check-inline{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--navy);cursor:pointer;user-select:none}" +
+  ".hj-fb-check-inline input,.hj-fb-agree input{width:17px;height:17px;accent-color:var(--blue);cursor:pointer;flex:none}" +
+  ".hj-fb-inputwrap,.hj-fb-selectwrap,.hj-fb-textareawrap{position:relative;display:flex;align-items:center;background:var(--bg);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s}" +
+  ".hj-fb-inputwrap:focus-within,.hj-fb-selectwrap:focus-within,.hj-fb-textareawrap:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}" +
+  ".hj-fb-inputwrap[data-err],.hj-fb-selectwrap[data-err],.hj-fb-textareawrap[data-err]{box-shadow:inset 0 0 0 1.5px #dc2626}" +
+  ".hj-fb-inputwrap svg{width:17px;height:17px;color:var(--mute);margin-left:15px;flex:none}" +
+  ".hj-fb-inputwrap input,.hj-fb-selectwrap select,.hj-fb-textareawrap textarea{width:100%;border:0;background:none;font:inherit;font-size:14px;color:var(--ink);outline:none;padding:13px 15px}" +
+  ".hj-fb-inputwrap svg + input{padding-left:10px}" +
+  ".hj-fb-inputwrap input:disabled{opacity:.6;cursor:not-allowed}" +
+  ".hj-fb-inputwrap input::placeholder,.hj-fb-textareawrap textarea::placeholder{color:var(--mute)}" +
+  ".hj-fb-selectwrap select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer}" +
+  ".hj-fb-selectwrap svg{position:absolute;right:14px;width:16px;height:16px;color:var(--mute);pointer-events:none}" +
+  ".hj-fb-textareawrap textarea{resize:vertical;min-height:112px;line-height:1.5}" +
+  ".hj-fb-rows{display:grid;gap:16px}" +
+  ".hj-fb-row{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:14px}" +
+  ".hj-fb-rowtop{align-items:start}.hj-fb-rowtop .hj-fb-rowlabel{padding-top:12px}" +
+  ".hj-fb-radios{display:flex;flex-wrap:wrap;gap:10px}" +
+  ".hj-fb-radio{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:500;cursor:pointer;transition:box-shadow .25s,background-color .25s}" +
+  ".hj-fb-radio input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer;margin:0}" +
+  ".hj-fb-radio[data-on]{box-shadow:inset 0 0 0 1.8px var(--blue);color:var(--navy)}" +
+  ".hj-fb-countrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}" +
+  ".hj-fb-count{font-size:12px;color:var(--mute)}" +
+  ".hj-fb-err{display:block;margin-top:4px;font-size:12px;color:#dc2626}" +
+  ".hj-fb-drop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border-radius:20px;background:var(--bg);border:1.5px dashed var(--line);transition:border-color .25s,background-color .25s}" +
+  ".hj-fb-drop[data-drag]{border-color:var(--blue);background:var(--soft)}" +
+  ".hj-fb-drop-info{display:flex;align-items:center;gap:14px;min-width:0}" +
+  ".hj-fb-cloud{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--blue);display:grid;place-items:center;flex:none}" +
+  ".hj-fb-cloud svg{width:22px;height:22px;display:block}" +
+  ".hj-fb-drop-info strong{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}" +
+  ".hj-fb-drop-info>div span{display:block;margin-top:3px;font-size:12.5px;color:var(--mute)}" +
+  ".hj-root .hj-fb-pick{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:600;white-space:nowrap;flex:none;transition:background-color .25s,transform .3s " + EASE + "}" +
+  ".hj-fb-pick svg{width:17px;height:17px;color:var(--blue);flex:none}" +
+  ".hj-fb-files{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}" +
+  ".hj-fb-files li{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;color:var(--ink)}" +
+  ".hj-root .hj-fb-files button{width:18px;height:18px;border-radius:999px;background:var(--soft);display:grid;place-items:center;font-size:14px;line-height:1;color:var(--mute)}" +
+  ".hj-fb-agree{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.45;color:var(--ink);cursor:pointer}" +
+  ".hj-fb-agree input{margin-top:2px}" +
+  ".hj-fb-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}" +
+  ".hj-root .hj-fb-reset,.hj-root .hj-fb-submit{height:56px;padding:0 24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600;transition:transform .4s " + EASE + ",background-color .3s,box-shadow .3s}" +
+  ".hj-fb-reset svg,.hj-fb-submit svg{width:18px;height:18px;flex:none}" +
+  ".hj-root .hj-fb-reset{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}" +
+  ".hj-root .hj-fb-submit{background:var(--dark);color:#fff}" +
+  ".hj-fb-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:20px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--blue)}" +
+  ".hj-fb-done strong{display:block;font-size:15px;color:var(--navy)}" +
+  ".hj-fb-done p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute)}" +
+  ".hj-fb-done code{font-size:12.5px;padding:2px 6px;border-radius:6px;background:var(--soft);color:var(--ink)}" +
+  ".hj-root .hj-fb-done button{height:40px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:600;flex:none}" +
   // reveals
   ".hj-root [data-rv]{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .9s " + EASE + ",transform 1.1s " + EASE + ",filter .9s " + EASE + ";transition-delay:var(--rd,0ms)}" +
   ".hj-root [data-rv][data-in]{opacity:1;transform:none;filter:none}" +
@@ -371,6 +442,8 @@ const CSS =
   "@media (hover:hover) and (pointer:fine){" +
   ".hj-login:hover svg{transform:scale(1.08)}" +
   ".hj-root .hj-cta:hover{transform:translateY(-2px);box-shadow:0 26px 50px -20px rgba(0,0,0,.7)}" +
+  ".hj-root .hj-cta-sec:hover{transform:translateY(-2px);background:rgba(255,255,255,.26)}" +
+  ".hj-cta-sec:hover svg{transform:translateX(3px)}" +
   ".hj-cta:hover .hj-cta-t span{transform:translateY(-100%)}" +
   ".hj-cta:hover .hj-cta-dot{transform:scale(1)}" +
   ".hj-card[data-center]:hover .hj-card-img{transform:scale(1.06)}" +
@@ -379,10 +452,13 @@ const CSS =
   ".hj-more:hover::after{transform:scaleX(1);transform-origin:0 50%}" +
   ".hj-tailor:hover{background:var(--blue)}" +
   ".hj-photo:hover img{transform:scale(1.05)}" +
+  ".hj-root .hj-fb-pick:hover{background:var(--line)}" +
+  ".hj-root .hj-fb-reset:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1.5px var(--ink)}" +
+  ".hj-root .hj-fb-submit:hover{transform:translateY(-1px);background:var(--blue)}" +
   ".hj-foot a:hover{transform:translateY(-2px)}" +
   ".hj-x:hover{transform:rotate(90deg)}" +
   "}" +
-  "@media (max-width:960px){" +
+  "@media (max-width:1060px){" +
   ".hj-nav{padding:22px 18px}" +
   ".hj-nav[data-compact]{padding:6px 6px 6px 18px}" +
   ".hj-links,.hj-login{display:none}" +
@@ -397,7 +473,12 @@ const CSS =
   ".hj-tile{height:360px}" +
   ".hj-bar{grid-template-columns:86px 1fr 28px}.hj-dots{gap:5px}.hj-dots i{width:9px;height:9px}" +
   ".hj-hero-bg img{object-position:48% 42%}" +
+  ".hj-root .hj-cta,.hj-root .hj-cta-sec{height:56px;font-size:16px}" +
   ".hj-stats{display:grid;grid-template-columns:1fr 1fr;gap:44px 10px;padding:70px 14px}" +
+  ".hj-fb-sec{padding:16px 14px 72px}" +
+  ".hj-fb-grid,.hj-fb-row,.hj-fb-actions{grid-template-columns:1fr}" +
+  ".hj-fb-row{gap:8px}" +
+  ".hj-fb-rowtop .hj-fb-rowlabel{padding-top:0}" +
   ".hj-foot{padding:44px 20px 32px}.hj-foot small{text-align:left}" +
   ".hj-sheet[data-st=open] .hj-sheet-media{width:100%;height:34%}" +
   ".hj-sheet-body{top:34%;width:100%;padding:24px 20px 20px;transform:translateY(30px)}" +
@@ -1216,21 +1297,33 @@ export default function HimalJourneysTemplate({ height = "100svh", email = MAIL,
           <p className="hj-rise" style={{ animationDelay: "900ms" }}>
             Temukan situs dan aplikasi yang dikelola atau digunakan oleh BKAD. Kenali juga inovasi dalam pengelolaan keuangan dan aset daerah.
           </p>
-          <a
-            className="hj-cta hj-rise"
-            style={{ animationDelay: "1050ms" }}
-            href="#hj-tours"
-            onClick={(e) => {
-              e.preventDefault()
-              goSection("tours")
-            }}
-          >
-            <span className="hj-cta-t">
-              <span>Lihat Direktori</span>
-              <span aria-hidden="true">Buka Direktori</span>
-            </span>
-            <span className="hj-cta-dot" aria-hidden="true"><Arrow /></span>
-          </a>
+          <div className="hj-hero-actions hj-rise" style={{ animationDelay: "1050ms" }}>
+            <a
+              className="hj-cta"
+              href="#hj-tours"
+              onClick={(e) => {
+                e.preventDefault()
+                goSection("tours")
+              }}
+            >
+              <span className="hj-cta-t">
+                <span>Lihat Direktori</span>
+                <span aria-hidden="true">Buka Direktori</span>
+              </span>
+              <span className="hj-cta-dot" aria-hidden="true"><Arrow /></span>
+            </a>
+            <a
+              className="hj-cta-sec"
+              href="#hj-pengaduan"
+              onClick={(e) => {
+                e.preventDefault()
+                goSection("pengaduan")
+              }}
+            >
+              <span>Pengaduan/Saran</span>
+              <Arrow />
+            </a>
+          </div>
         </div>
         <div ref={heroEnd} style={{ position: "absolute", left: 0, right: 0, bottom: 70, height: 1 }} aria-hidden="true" />
       </section>
@@ -1347,6 +1440,8 @@ export default function HimalJourneysTemplate({ height = "100svh", email = MAIL,
           </div>
         ))}
       </section>
+
+      <ComplaintSection />
 
       <footer className="hj-foot" data-spy="contact" id="hj-contact">
         <div>
