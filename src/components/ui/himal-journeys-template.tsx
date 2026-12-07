@@ -15,6 +15,8 @@ import bkadInovasiImg from "@/assets/bkad-inovasi.svg"
 import sidesaCardImg from "@/assets/sidesa-card-village.jpg"
 import bkadOfficialCardImg from "@/assets/bkad-official-card.jpg"
 import skmCardImg from "@/assets/skm-card-digital.jpg"
+import instagramCardImg from "@/assets/instagram-card-digital.jpg"
+import youtubeCardImg from "@/assets/youtube-card-digital.jpg"
 import { ComplaintSection } from "@/components/ui/complaint-form"
 
 const SITE = "https://bkad.bandungkab.go.id/"
@@ -170,6 +172,46 @@ const TOURS: Tour[] = [
       "Kunjungi skm.bandungkab.go.id untuk mengisi survei",
     ],
   },
+  {
+    id: "instagram-bkad",
+    image: "everest",
+    imageSrc: instagramCardImg,
+    name: "Instagram BKAD",
+    price: "Sosmed",
+    days: "@bkadkabbandung",
+    start: "BKAD",
+    url: "https://www.instagram.com/bkadkabbandung/",
+    blurb: "Akun Instagram resmi BKAD Kabupaten Bandung untuk publikasi kegiatan, informasi layanan publik, dan update terbaru secara visual.",
+    season: "24/7",
+    peak: "Resmi",
+    group: "Kab. Bandung",
+    plan: [
+      "Publikasi kegiatan dan agenda resmi BKAD Kabupaten Bandung",
+      "Infografis edukasi keuangan daerah dan aset BMD",
+      "Pengumuman cepat serta pembaruan layanan publik secara visual",
+      "Kunjungi @bkadkabbandung di Instagram untuk mengikuti",
+    ],
+  },
+  {
+    id: "youtube-bkad",
+    image: "kathmandu",
+    imageSrc: youtubeCardImg,
+    name: "Youtube BKAD",
+    price: "Video",
+    days: "@bkadkabbandung7032",
+    start: "BKAD",
+    url: "https://www.youtube.com/@bkadkabbandung7032",
+    blurb: "Kanal YouTube resmi BKAD Kabupaten Bandung berisi dokumentasi kegiatan, sosialisasi layanan, serta edukasi keuangan dan aset daerah.",
+    season: "24/7",
+    peak: "Resmi",
+    group: "Kab. Bandung",
+    plan: [
+      "Dokumentasi video kegiatan dan agenda resmi BKAD Kabupaten Bandung",
+      "Sosialisasi layanan, inovasi digital, dan tata kelola keuangan daerah",
+      "Konten edukasi serta informasi publik dalam format audio visual",
+      "Kunjungi kanal @bkadkabbandung7032 di YouTube untuk menonton",
+    ],
+  },
 ]
 
 const LINKS: { id: string; label: string; badge?: string }[] = [
@@ -184,7 +226,7 @@ const LINKS: { id: string; label: string; badge?: string }[] = [
 const PHRASES = ["Ideas in Action.", "From Idea to Impact.", "Innovation at Work."]
 
 const STATS = [
-  { value: "8 Portal", label: "Situs & Aplikasi Utama" },
+  { value: "10 Portal", label: "Situs & Aplikasi Utama" },
   { value: "100%", label: "Layanan Berbasis Digital" },
   { value: "24/7", label: "Akses Sistem Daring" },
   { value: "1 Pintu", label: "Portal Terpadu BKAD" },
@@ -1447,7 +1489,7 @@ export default function HimalJourneysTemplate({ height = "100svh", email = MAIL,
             </span>
             <span className="hj-mfy-b">
               <div><span>Pengelola</span>BKAD Kab. Bandung</div>
-              <div><span>Platform</span>8 Portal Terintegrasi</div>
+              <div><span>Platform</span>10 Portal Terintegrasi</div>
               <div><span>Fokus</span>Keuangan &amp; Aset BMD</div>
               <div><span>Akses</span>Daring 24/7</div>
             </span>
